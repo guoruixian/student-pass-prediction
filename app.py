@@ -6,9 +6,14 @@ st.set_page_config(page_title="学生成绩预测系统", page_icon="")
 
 @st.cache_resource
 def load_models():
-    model = joblib.load("models/best_model.pkl")
-    feature_columns = joblib.load("models/feature_columns.pkl")
-    scaler = joblib.load("models/scaler.pkl")
+    def path(filename):
+        if os.path.exists(os.path.join("models", filename)):
+            return os.path.join("models", filename)
+        return filename
+
+    model = joblib.load(path("best_model.pkl"))
+    feature_columns = joblib.load(path("feature_columns.pkl"))
+    scaler = joblib.load(path("scaler.pkl"))
     return model, feature_columns, scaler
 
 model, feature_columns, scaler = load_models()
